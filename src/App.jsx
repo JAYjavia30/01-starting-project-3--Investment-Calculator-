@@ -1,7 +1,13 @@
+import Header from "./Components/Header.jsx"
+import Userinput from "./Components/Userinput.js"
+
 function App() {
   return (
-    <h1>React Investment Calculator</h1>
-  )
+    <>
+    <Header/>
+    <Userinput/>
+    </>
+  );
 }
 
-export default App
+export default App;
