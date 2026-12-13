@@ -1,5 +1,5 @@
 import Header from "./Components/Header.jsx"
-import Userinput from "./Components/Userinput.js"
+import Userinput from "./Components/Userinput.jsx"
 
 function App() {
   return (
