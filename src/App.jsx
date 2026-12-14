@@ -1,28 +1,34 @@
-import { useState} from "react";``
+import { useState } from "react";
 import Header from "./Components/Header.jsx"
 import Userinput from "./Components/Userinput.jsx"
+import Results from "./Components/Results.jsx"
 
 function App() {
-      const [initial, setInitial] = useState(10000);
-      const [annual, setAnnual] = useState(300);
-      const [rate, setRate] = useState(5.5);
-      const [duration, setDuration] = useState(12);
-  
-      return(
-          <>
-          <Header/>
-          <Userinput
-          initial={initial} setInitial={setInitial}
-          annual={annual} setAnnual={setAnnual}
-          rate={rate} setRate={setRate}
-          duration={duration} setDuration={setDuration}
-          />
-          </>
-      );
+    const [userInput, setUserInput] = useState({
+    initialInvestment: '',
+    annualInvestment: '',
+    expectedReturn: '',
+    duration: '',
+  });
+
+  const inputIsValid = userInput.duration >= 1;
+
+  function handleChange(inputIdentifier, newValue){
+    setUserInput(prevUserInput=>{
+      const updatedUserInput = {...prevUserInput};
+      updatedUserInput[inputIdentifier] = +newValue;
+      return updatedUserInput;
+    });
   }
-  
-  export default App;
 
+  return(
+    <>
+      <Header/>
+      <Userinput userInput={userInput} onChange={handleChange}/>
+      {!inputIsValid && <p className="center">Please enter a duration greater than zero.</p>}
+      {inputIsValid && <Results input={userInput}/>}
+    </>
+  );
+}
 
-
-  
+export default App;
