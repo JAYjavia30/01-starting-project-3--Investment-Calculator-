@@ -4,29 +4,42 @@ import Userinput from "./Components/Userinput.jsx"
 import Results from "./Components/Results.jsx"
 
 function App() {
-    const [userInput, setUserInput] = useState({
-    initialInvestment: '',
-    annualInvestment: '',
-    expectedReturn: '',
-    duration: '',
-  });
+  const [initialInvestment, setInitialInvestment] = useState('');
+  const [annualInvestment, setAnnualInvestment] = useState('');
+  const [expectedReturn, setExpectedReturn] = useState('');
+  const [duration, setDuration] = useState('');
 
-  const inputIsValid = userInput.duration >= 1;
+  const inputIsValid = duration >= 1;
 
-  function handleChange(inputIdentifier, newValue){
-    setUserInput(prevUserInput=>{
-      const updatedUserInput = {...prevUserInput};
-      updatedUserInput[inputIdentifier] = +newValue;
-      return updatedUserInput;
-    });
+  function handleInitialChange(event){
+    setInitialInvestment(parseFloat(event.target.value));
+  }
+  function handleAnnualChange(event){
+    setAnnualInvestment(parseFloat(event.target.value));
+  }
+  function handleReturnChange(event){
+    setExpectedReturn(parseFloat(event.target.value));
+  }
+  function handleDurationChange(event){
+    setDuration(parseFloat(event.target.value));
   }
 
   return(
     <>
       <Header/>
-      <Userinput userInput={userInput} onChange={handleChange}/>
+      <Userinput
+        initialInvestment={initialInvestment} onInitialChange={handleInitialChange}
+        annualInvestment={annualInvestment} onAnnualChange={handleAnnualChange}
+        expectedReturn={expectedReturn} onReturnChange={handleReturnChange}
+        duration={duration} onDurationChange={handleDurationChange}
+      />
       {!inputIsValid && <p className="center">Please enter a duration greater than zero.</p>}
-      {inputIsValid && <Results input={userInput}/>}
+      {inputIsValid && <Results
+        initialInvestment={initialInvestment}
+        annualInvestment={annualInvestment}
+        expectedReturn={expectedReturn}
+        duration={duration}
+      />}
     </>
   );
 }

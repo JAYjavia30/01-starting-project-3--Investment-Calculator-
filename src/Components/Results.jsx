@@ -1,7 +1,12 @@
 import { calculateInvestmentResults, formatter } from "../util/investment.js";
 
-export default function Results({input}){
-    const resultsData = calculateInvestmentResults(input);
+export default function Results({initialInvestment, annualInvestment, expectedReturn, duration}){
+    const resultsData = calculateInvestmentResults({
+        initialInvestment: initialInvestment,
+        annualInvestment: annualInvestment,
+        expectedReturn: expectedReturn,
+        duration: duration,
+    });
 
     return(
         <table id="result">
@@ -16,7 +21,7 @@ export default function Results({input}){
             </thead>
             <tbody>
                 {resultsData.map((yearData)=>{
-                    const totalInterest = yearData.valueEndOfYear - yearData.annualInvestment * yearData.year - input.initialInvestment;
+                    const totalInterest = yearData.valueEndOfYear - yearData.annualInvestment * yearData.year - initialInvestment;
                     const totalAmountInvested = yearData.valueEndOfYear - totalInterest;
                     return(
                         <tr key={yearData.year}>
