@@ -12,16 +12,16 @@ function App() {
   const inputIsValid = duration >= 1;
 
   function handleInitialChange(event){
-    setInitialInvestment(parseFloat(event.target.value));
+    setInitialInvestment(parseFloat(event.target.value) || 0);
   }
   function handleAnnualChange(event){
-    setAnnualInvestment(parseFloat(event.target.value));
+    setAnnualInvestment(parseFloat(event.target.value) || 0);
   }
   function handleReturnChange(event){
-    setExpectedReturn(parseFloat(event.target.value));
+    setExpectedReturn(parseFloat(event.target.value) || 0);
   }
   function handleDurationChange(event){
-    setDuration(parseFloat(event.target.value));
+    setDuration(parseFloat(event.target.value) || 0);
   }
 
   return(
