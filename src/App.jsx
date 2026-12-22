@@ -4,10 +4,10 @@ import Userinput from "./Components/Userinput.jsx"
 import Results from "./Components/Results.jsx"
 
 function App() {
-  const [initialInvestment, setInitialInvestment] = useState('');
-  const [annualInvestment, setAnnualInvestment] = useState('');
-  const [expectedReturn, setExpectedReturn] = useState('');
-  const [duration, setDuration] = useState('');
+  const [initialInvestment, setInitialInvestment] = useState(0);
+  const [annualInvestment, setAnnualInvestment] = useState(0);
+  const [expectedReturn, setExpectedReturn] = useState(0);
+  const [duration, setDuration] = useState(0);
 
   const inputIsValid = duration >= 1;
 
